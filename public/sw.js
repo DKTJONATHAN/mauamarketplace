@@ -1,4 +1,4 @@
-const CACHE = 'maua-market-shell-v6';
+const CACHE = 'maua-market-shell-v7';
 const APP_SHELL = [
   './',
   './index.html',
