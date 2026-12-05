@@ -47,7 +47,7 @@ describe('routes render without crashing', () => {
   it('home page', async () => {
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: /find it in maua/i })).toBeTruthy();
-    expect(screen.getByText(/a safe deal, step by step/i)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /read our safety guide/i })).toBeTruthy();
   });
 
   it('categories directory lists many categories', async () => {
