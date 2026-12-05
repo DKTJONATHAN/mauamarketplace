@@ -14,7 +14,7 @@ const ADSENSE_ELIGIBLE_PATHS = new Set([
 ]);
 
 export function isAdSenseEligiblePath(pathname: string): boolean {
-  return ADSENSE_ELIGIBLE_PATHS.has(pathname.replace(/\\/+$/, '') || '/');
+  return ADSENSE_ELIGIBLE_PATHS.has(pathname.replace(/\/+$/, '') || '/');
 }
 
 export function AdSenseRouteGuard() {
