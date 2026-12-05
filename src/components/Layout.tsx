@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useUnreadMessages } from '../hooks';
 import { acceptTerms } from '../lib/api';
+import { AdSenseRouteGuard } from './AdSenseRouteGuard';
 import { Brand } from './Brand';
 import { Dialog } from './Dialog';
 import { InstallPrompt } from './InstallPrompt';
@@ -205,6 +206,7 @@ export function Layout() {
     <>
       <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <ScrollToTop />
+      <AdSenseRouteGuard />
       <DisclaimerStrip />
       <AppUpdateNotice />
       <Header unread={unread} />
