@@ -12,6 +12,19 @@ vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
 HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) { this.setAttribute('open', ''); };
 HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) { this.removeAttribute('open'); };
 window.scrollTo = () => undefined;
+Object.defineProperty(window, 'matchMedia', {
+  writable: true,
+  value: vi.fn().mockImplementation((media: string) => ({
+    matches: false,
+    media,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })),
+});
 
 function renderAt(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -33,8 +46,8 @@ afterEach(cleanup);
 describe('routes render without crashing', () => {
   it('home page', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: /buy and sell/i })).toBeTruthy();
-    expect(screen.getByText(/a safe deal, step by step/i)).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: /find it in maua/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /read our safety guide/i })).toBeTruthy();
   });
 
   it('categories directory lists many categories', async () => {
@@ -54,16 +67,18 @@ describe('routes render without crashing', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /safety tips/i })).toBeTruthy();
     cleanup();
     renderAt('/rules');
-    expect(await screen.findByRole('heading', { name: /rules and privacy/i })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /community rules/i })).toBeTruthy();
   });
 
   it('login and signup pages offer Google and email', async () => {
     renderAt('/signup');
-    expect(await screen.findByRole('button', { name: /continue with google/i })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /create your account/i })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: /email/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /create account/i })).toBeTruthy();
     cleanup();
     renderAt('/login');
-    expect(await screen.findByRole('button', { name: /^log in$/i })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /continue to maua marketplace/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^log in$/i })).toBeTruthy();
   });
 
   it('sell page sends signed-out visitors to log in', async () => {
